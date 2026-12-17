@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FAVORABLEWIND — Яхт-клуб</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Lalezar&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<!-- HEADER -->
+<body>
+<header class="header">
+    <div class="container header__inner">
+        <a href="#" class="logo">FAVORABLEWIND</a>
+
+        <nav class="navigation">
+            <a href="index.html">Главная</a>
+            <a href="about.html" class="active">О нас</a>
+            <a href="payments.html">Услуги</a>
+            <a href="#">Галерея</a>
+        </nav>
+    </div>
+</header>
+
+<!-- ABOUT -->
+<section class="about">
+    <div class="container about__content">
+        <h1>О клубе</h1>
+
+        <p>Наш яхт-клуб – место, где парусный спорт доступен каждому. Благодаря удачному расположению и современной инфраструктуре мы создали пространство для отдыха, общения и новых впечатлений. Здесь можно встретиться с друзьями, провести корпоратив, отправиться под парусом или открыть новое увлечение. А для тех, кто хочет большего, доступны регулярные тренировки, развитие навыков и участие в соревнованиях. Мы объединяем людей с разными интересами, чтобы каждый нашёл здесь что-то своё.</p>
+    </div>
+</section>
+
+<!-- BOATS -->
+<section class="boats" id="boats">
+    <div class="container">
+
+        <h2 class="section-title">Наши лодки</h2>
+
+        <div class="boats__slider">
+
+            <div class="boat" aria-live="polite">
+
+                <div class="boat__media">
+
+                    <button
+                        class="slider__arrow slider__arrow--prev"
+                        type="button"
+                        aria-label="Предыдущая лодка"
+                    >
+                        <svg viewBox="0 0 24 24" aria-hidden="true">
+                            <path d="M15 4 L7 12 L15 20"></path>
+                        </svg>
+                    </button>
+
+                    <img
+                        class="boat__image"
+                        src="images/J70.jpg"
+                        alt="Спортивная парусная яхта J70"
+                    >
+
+                    <button
+                        class="slider__arrow slider__arrow--next"
+                        type="button"
+                        aria-label="Следующая лодка"
+                    >
+                        <svg viewBox="0 0 24 24" aria-hidden="true">
+                            <path d="M9 4 L17 12 L9 20"></path>
+                        </svg>
+                    </button>
+
+                </div>
+
+                <div class="slider__dots" role="group" aria-label="Выбор лодки">
+                </div>
+
+                <h3 class="boat__name">J70</h3>
+
+                <p class="boat__description">
+                    Современная спортивная яхта, сочетающая скорость,
+                    манёвренность и командную работу. J70 отлично
+                    подходит для обучения, тренировок и участия
+                    в парусных соревнованиях, позволяя почувствовать
+                    динамику настоящего яхтинга.
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+</section>
+
+<!-- TERRITORY -->
+<section class="territory">
+    <div class="territory__heading">
+        <div class="container">
+            <h2 class="section-title">Акватория</h2>
+        </div>
+    </div>
+
+    <div class="territory__background">
+        <div class="container territory__content">
+            <p>Наша акватория расположена в одном из самых живописных уголков Санкт-Петербурга, откуда открываются впечатляющие виды на город. Во время прогулки под парусом вы увидите знаменитый Лахта Центр, Газпром Арену, величественные мосты и зелёные парки. Сочетание городской архитектуры, водных просторов и свежего ветра создаёт особую атмосферу. Это идеальное место для отдыха, новых впечатлений и красивых фотографий на память о времени, проведённом на воде.</p>
+        </div>
+    </div>
+</section>
+
+<!-- TEAM -->
+<section class="team" id="team">
+    <div class="container">
+
+        <h2 class="section-title">Наша команда</h2>
+
+        <div class="team__slider">
+
+            <div class="team__media">
+
+                <button
+                    class="slider__arrow slider__arrow--prev"
+                    type="button"
+                    aria-label="Предыдущий участник"
+                >
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M15 4 L7 12 L15 20"></path>
+                    </svg>
+                </button>
+
+                <div class="team__viewport">
+                    <div class="team__cards">
+                    </div>
+                </div>
+
+                <button
+                    class="slider__arrow slider__arrow--next"
+                    type="button"
+                    aria-label="Следующий участник"
+                >
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M9 4 L17 12 L9 20"></path>
+                    </svg>
+                </button>
+
+            </div>
+
+            <div class="team__dots" role="group" aria-label="Выбор участника">
+            </div>
+
+            <div class="team__description" aria-live="polite">
+                <h3></h3>
+                <p></p>
+            </div>
+
+        </div>
+
+    </div>
+</section>
+
+<!-- PROMO -->
+<section class="promo">
+    <div class="container promo__content">
+        <p>Петербург с воды открывается с новой стороны! Прогулка под парусом, свежий ветер, виды на достопримечательности и приятная компания – идеальное сочетание для романтического свидания, встречи с друзьями или корпоратива. Мы организуем выход на воду, который подарит яркие эмоции и незабываемые впечатления. Выбирайте время и отправляйтесь навстречу приключениям!</p>
+
+        <a href="#" class="button">Выйти в море →</a>
+    </div>
+</section>
+
+<!-- SUBSCRIBE -->
+<section class="subscribe">
+    <div class="container subscribe__inner">
+
+        <div class="subscribe__content">
+
+            <div class="subscribe__text">
+                <h2>Будьте в курсе событий</h2>
+
+                <p>Подпишитесь на нашу рассылку, что бы первыми узнавать о новых тренировках, регатах и мероприятиях клуба.</p>
+            </div>
+
+            <form class="subscribe__form">
+                <input type="email" placeholder="Ваш email">
+                <button type="submit" class="button">Подписаться</button>
+            </form>
+
+        </div>
+
+    </div>
+</section>
+
+<footer class="footer">
+    <div class="container footer__inner">
+
+    <div class="footer__contacts footer__contacts--left">
+        <div class="footer__item">
+        <h3>Адрес</h3>
+        <p>Санкт-Петербург<br>Приморское шоссе, д. 95</p>
+        </div>
+
+        <div class="footer__item">
+        <h3>Для общих вопросов</h3>
+        <p>+7 969 777 95 95<br>help@favorable.com</p>
+        </div>
+    </div>
+
+    <a href="#" class="logo footer__logo">FAVORABLEWIND</a>
+
+    <div class="footer__contacts footer__contacts--right">
+        <div class="footer__item">
+        <h3>Для корпоративных клиентов</h3>
+        <p>+7 969 777 11 11<br>corporate@favorable.com</p>
+        </div>
+
+        <div class="footer__item">
+        <h3>Для вопросов о партнерстве</h3>
+        <p>+7 969 111 11 11<br>partners@favorable.com</p>
+        </div>
+    </div>
+
+    </div>
+</footer>
+
+<script src="js/about.js"></script>
+
+</body>
+</html>

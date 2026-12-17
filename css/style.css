@@ -1,0 +1,2486 @@
+/* ОБЩИЕ НАСТРОЙКИ */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Manrope', sans-serif;
+}
+
+body {
+    color: #222;
+    background-color: #fff;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+button,
+input {
+    font: inherit;
+}
+
+img {
+    display: block;
+    max-width: 100%;
+}
+
+.container {
+    width: 100%;
+    max-width: 1344px;
+    margin-inline: auto;
+}
+
+section {
+    width: 100%;
+}
+
+h1,
+h2,
+h3 {
+    font-weight: 700;
+}
+
+/* О НАС - CSS FLEXBOX */
+
+/* HEADER */
+.header {
+    width: 100%;
+    min-height: 128px;
+
+    background: rgba(0, 0, 0, 0.5);
+
+    color: #ffffff;
+
+    display: flex;
+    align-items: center;
+
+    position: fixed;
+    top: 0;
+    left: 0;
+
+    z-index: 1000;
+}
+
+.header__inner {
+    width: 100%;
+    max-width: none;
+
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+
+    gap: clamp(16px, 3.33vw, 64px);
+
+    padding-left: clamp(16px, 6.67vw, 128px);
+    padding-right: clamp(16px, 6.67vw, 128px);
+
+    flex-wrap: wrap;
+}
+
+.logo {
+    font-family: 'Lalezar', sans-serif;
+    font-size: clamp(24px, 2.5vw, 56px);
+    font-weight: 400;
+
+    line-height: 1;
+
+    white-space: nowrap;
+}
+
+.navigation {
+    display: flex;
+    align-items: center;
+    font-size: clamp(16px, 1.25vw, 24px);
+
+    gap: clamp(16px, 3.33vw, 64px);
+
+    flex-wrap: wrap;
+}
+
+.navigation a {
+    font-family: 'Manrope', sans-serif;
+    font-size: 24px;
+    font-size: clamp(16px, 1.25vw, 24px);
+    font-weight: 700;
+
+    line-height: 1;
+
+    color: #ffffff;
+    text-decoration: none;
+
+    white-space: nowrap;
+
+    transition:
+        transform 0.2s ease,
+        color 0.2s ease;
+}
+
+.navigation a:hover {
+    transform: scale(1.06);
+    color: #5F9FFF;
+}
+
+.navigation a:active {
+    transform: scale(1);
+    color: #B5EFFF;
+}
+
+.navigation a.active {
+    text-decoration: underline;
+    text-underline-offset: 8px;
+    text-decoration-thickness: 2px;
+}
+
+/* О НАС */
+.about {
+    width: 100%;
+    min-height: 610px;
+    height: auto;
+
+    display: flex;
+    align-items: center;
+
+    background-image:
+        linear-gradient(
+            rgba(36, 91, 131, 0.75),
+            rgba(36, 91, 131, 0.75)
+        ),
+        url("../images/YachtClub.jpg");
+
+    background-size: cover;
+    background-position: center;
+
+    color: #ffffff;
+}
+
+.about__content {
+    width: 100%;
+    max-width: 1200px;
+
+    margin-inline: auto;
+
+    display: flex;
+    flex-direction: column;
+
+    align-items: flex-start;
+    gap: 24px;
+
+    position: relative;
+    top: 64px;
+
+    padding-inline: 32px;
+}
+
+.about h1 {
+    font-size: 48px;
+    font-weight: 800;
+}
+
+.about p {
+    width: 100%;
+
+    font-size: 20px;
+    font-weight: 400;
+    line-height: 1.5;
+
+    text-align: justify;
+
+    color: rgba(255, 255, 255, 1);
+}
+
+/* НАШИ ЛОДКИ */
+.boats {
+    width: 100%;
+    padding-top: 60px;
+    padding-bottom: 65px;
+    background-color: #ffffff;
+}
+
+.section-title {
+    text-align: center;
+
+    font-family: 'Manrope', sans-serif;
+    font-size: 48px;
+    font-weight: 800;
+
+    color: #171717;
+
+    margin-bottom: 32px;
+}
+
+.boats__slider {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+
+    gap: 30px;
+
+    width: 100%;
+    padding-inline: 32px;
+
+    box-sizing: border-box;
+}
+
+.boat {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    flex: 1 1 1244px;
+    max-width: 1244px;
+    min-width: 0;
+
+    opacity: 1;
+    transition: opacity 0.3s ease;
+}
+
+.boat__image,
+.boat__name,
+.boat__description {
+    opacity: 1;
+    transition: opacity 0.3s ease;
+}
+
+.boat__image.is-fading,
+.boat__name.is-fading,
+.boat__description.is-fading {
+    opacity: 0;
+}
+
+.boat__image {
+    display: block;
+
+    width: 100%;
+    height: 400px;
+
+    object-fit: cover;
+    object-position: center;
+
+    border-radius: 32px;
+}
+
+.boat__media {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 32px;
+
+    width: 100%;
+}
+
+.slider__arrow {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    flex: 0 1 48px;
+    min-width: 0;
+
+    border: none;
+    padding: 0;
+
+    background: transparent;
+    color: #00A5FF;
+
+    cursor: pointer;
+
+    transition: color 0.2s ease;
+}
+
+.slider__arrow svg {
+    display: block;
+
+    width: 24px;
+    height: 24px;
+
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 7;
+    stroke-linecap: butt;
+    stroke-linejoin: miter;
+
+    overflow: visible;
+}
+
+.slider__arrow:hover {
+    color: #264472;
+}
+
+.slider__arrow:active {
+    color: #92E2F6;
+}
+
+.boat__image {
+    display: block;
+
+    flex: 1 1 1116px;
+    min-width: 0;
+
+    width: 100%;
+    height: 400px;
+
+    object-fit: cover;
+    object-position: center;
+
+    border-radius: 32px;
+}
+
+.slider__dots {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 16px;
+    margin-top: 20px;
+}
+
+.dot {
+    flex-shrink: 0;
+
+    width: 16px;
+    height: 16px;
+
+    border: none;
+    border-radius: 50%;
+
+    background-color: #D9D9D9;
+
+    padding: 0;
+    cursor: pointer;
+
+    transition: background-color 0.3s ease, transform 0.2s ease;
+}
+
+.dot:hover {
+    transform: scale(1.1);
+}
+
+.dot--active {
+    background-color: #245B83;
+}
+
+.boat__name {
+    margin-top: 20px;
+
+    font-family: 'Manrope', sans-serif;
+    font-size: 24px;
+    font-weight: 600;
+
+    color: #465F9B;
+}
+
+.boat__description {
+    width: 100%;
+    max-width: 1116px;
+
+    margin-top: 18px;
+
+    font-family: 'Manrope', sans-serif;
+    font-size: 20px;
+    font-weight: 400;
+    line-height: 1.4;
+
+    color: #000000;
+    text-align: justify;
+}
+
+
+/* АКВАТОРИЯ */
+.territory {
+    width: 100%;
+    height: 610px;
+    display: flex;
+    flex-direction: column;
+    background-color: #fff;
+}
+
+.territory__heading {
+    width: 100%;
+    padding-bottom: 32px;
+}
+
+.territory__heading .section-title {
+    font-size: 48px;
+    font-weight: 800;
+}
+
+.territory__background {
+    flex: 1;
+    min-height: 0;
+    width: 100%;
+    display: flex;
+    align-items: center;
+
+    background-image:
+        linear-gradient(
+            rgba(36, 91, 131, 0.75),
+            rgba(36, 91, 131, 0.75)
+        ),
+        url("../images/LahtaTsentr.jpg");
+    background-size: cover;
+    background-position: center;
+}
+
+.territory__content {
+    width: 100%;
+    max-width: 1344px;
+    margin-inline: auto;
+
+    padding-left: clamp(32px, 6.67vw, 96px);
+    padding-right: 32px;
+
+    box-sizing: border-box;
+}
+
+.territory__content p {
+    width: 600px;
+    max-width: 100%;
+    font-size: 20px;
+    font-weight: 400;
+    line-height: 1.5;
+    text-align: justify;
+    color: #fff;
+}
+
+
+/* НАША КОМАНДА */
+.team {
+    width: 100%;
+    padding-top: 60px;
+    padding-bottom: 65px;
+    background-color: #ffffff;
+}
+
+.team__slider {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    width: 100%;
+}
+
+.team__media {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 32px;
+
+    width: 100%;
+    padding-inline: 32px;
+    box-sizing: border-box;
+}
+
+.team__viewport {
+    flex: 1 1 1077px;
+    width: 100%;
+    min-width: 0;
+    max-width: 1077px;
+    height: 530px;
+    overflow: hidden;
+}
+
+.team__cards {
+    display: flex;
+    align-items: center;
+    gap: 32px;
+    width: max-content;
+    height: 530px;
+    transition: transform 0.5s ease;
+}
+
+.team__card {
+    flex: 0 0 319px;
+    width: 319px;
+    height: 530px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    transition:
+        flex-basis 0.5s ease,
+        width 0.5s ease;
+}
+
+.team__card img {
+    display: block;
+
+    width: 319px;
+    height: 450px;
+
+    object-fit: cover;
+    object-position: center;
+
+    border-radius: 32px;
+    opacity: 0.5;
+
+    transition:
+        width 0.5s ease,
+        height 0.5s ease,
+        opacity 0.5s ease;
+}
+
+.team__card--active {
+    flex-basis: 375px;
+    width: 375px;
+}
+
+.team__card--active img {
+    width: 375px;
+    height: 530px;
+    opacity: 1;
+}
+
+.team__media .slider__arrow {
+    flex: 0 0 32px;
+    width: 32px;
+}
+
+.team__dots {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 16px;
+
+    margin-top: 24px;
+}
+
+.team__dots .dot {
+    flex-shrink: 0;
+
+    width: 16px;
+    height: 16px;
+
+    border: none;
+    border-radius: 50%;
+
+    background-color: #D9D9D9;
+
+    padding: 0;
+    cursor: pointer;
+
+    transition: background-color 0.3s ease, transform 0.2s ease;
+}
+
+.team__dots .dot:hover {
+    transform: scale(1.1);
+}
+
+.team__dots .dot--active {
+    background-color: #245B83;
+}
+
+.team__description {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    width: 100%;
+    max-width: 1052px;
+    min-height: 120px;
+
+    padding-inline: 32px;
+    box-sizing: border-box;
+
+    gap: 16px;
+    margin-top: 16px;
+    text-align: center;
+}
+
+.team__description h3 {
+    font-family: 'Manrope', sans-serif;
+    font-size: 24px;
+    font-weight: 600;
+
+    color: #465F9B;
+}
+
+.team__description p {
+    width: 100%;
+
+    font-family: 'Manrope', sans-serif;
+    font-size: 20px;
+    font-weight: 400;
+    line-height: 1.4;
+
+    color: #000000;
+
+    text-align: justify;
+}
+
+/* ПРИЗЫВ К ДЕЙСТВИЮ */
+.promo {
+    width: 100%;
+    height: 400px;
+
+    display: flex;
+    align-items: center;
+
+    background-image:
+        linear-gradient(
+            rgba(36, 91, 131, 0.75),
+            rgba(36, 91, 131, 0.75)
+        ),
+        url("../images/J70-mark.webp");
+    background-size: cover;
+    background-position: center;
+
+    color: #fff;
+}
+
+.promo__content {
+    width: 100%;
+    max-width: 984px;
+    height: 100%;
+
+    margin-inline: auto;
+    padding: 32px;
+
+    box-sizing: border-box;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 32px;
+}
+
+.promo__content p {
+    width: 100%;
+    max-width: none;
+
+    font-size: 20px;
+    font-weight: 400;
+    line-height: 1.5;
+    text-align: justify;
+
+    color: #fff;
+}
+
+.promo__content a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    align-self: center;
+
+    width: 400px;
+    height: 72px;
+    flex-shrink: 0;
+    box-sizing: border-box;
+
+    border: none;
+    border-radius: 24px;
+
+    background-image:
+        linear-gradient(
+            rgba(0, 165, 255, 0.5),
+            rgba(0, 165, 255, 0.5)
+        ),
+        url("../ui/waves-1.jpg");
+    background-size: cover;
+    background-position: center;
+
+    color: #F8FAFC;
+
+    font-family: 'Manrope', sans-serif;
+    font-size: 20px;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    text-decoration: none;
+
+    transition:
+        background-image 300ms ease,
+        color 300ms ease;
+}
+
+.promo__content a:hover {
+    background-image:
+        linear-gradient(
+            rgba(95, 159, 255, 0.5),
+            rgba(95, 159, 255, 0.5)
+        ),
+        url("../ui/waves-2.jpg");
+
+    color: #264472;
+}
+
+.promo__content a:active {
+    background-image:
+        linear-gradient(
+            rgba(181, 239, 255, 0.4),
+            rgba(181, 239, 255, 0.4)
+        ),
+        url("../ui/waves-1.jpg");
+
+    color: #F8FAFC;
+}
+
+
+/* РАССЫЛКА */
+.subscribe {
+    width: 100%;
+    padding: 55px 32px;
+    background-color: #fff;
+}
+
+.subscribe__inner {
+    width: 100%;
+    min-height: 313px;
+
+    display: flex;
+    align-items: center;
+
+    padding: 0px clamp(32px, 5vw, 96px);
+    border-radius: 32px;
+
+    background-image:
+        linear-gradient(
+            rgba(36, 91, 131, 0.75),
+            rgba(36, 91, 131, 0.75)
+        ),
+        url("../images/YachtDrift.png");
+    background-size: cover;
+    background-position: center;
+
+    color: #fff;
+}
+
+.subscribe__content {
+    flex: 1;
+    min-width: 0;
+
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+}
+
+.subscribe__text {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.subscribe__text h2 {
+    margin: 0;
+    font-size: 24px;
+    font-weight: 600;
+    line-height: 1.25;
+}
+
+.subscribe__text p {
+    max-width: 560px;
+    font-size: 20px;
+    font-weight: 400;
+    line-height: 1.5;
+}
+
+.subscribe__form {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+@property --input-border-start {
+    syntax: "<color>";
+    inherits: false;
+    initial-value: #F8FAFC;
+}
+
+@property --input-border-end {
+    syntax: "<color>";
+    inherits: false;
+    initial-value: #F1F4FD;
+}
+
+.subscribe__form input {
+    width: 100%;
+    min-width: 0;
+    max-width: 420px;
+    flex: 1;
+    height: 72px;
+    padding: 0 20px;
+
+    border: 4px solid transparent;
+    border-radius: 24px;
+    outline: none;
+    box-sizing: border-box;
+
+    --input-border-start: #F8FAFC;
+    --input-border-end: #F1F4FD;
+
+    background:
+        linear-gradient(#fff, #fff) padding-box,
+        linear-gradient(
+            135deg,
+            var(--input-border-start),
+            var(--input-border-end)
+        ) border-box;
+
+    transition:
+        --input-border-start 300ms ease,
+        --input-border-end 300ms ease;
+
+    color: #222;
+    font-family: 'Manrope', sans-serif;
+    font-size: 20px;
+    font-weight: 600;
+}
+
+.subscribe__form input::placeholder {
+    color: #757575;
+    opacity: 1;
+}
+
+.subscribe__form input:hover {
+    --input-border-start: #5F9FFF;
+    --input-border-end: #8FBBFF;
+}
+
+.subscribe__form input:focus {
+    --input-border-start: #92E2F6;
+    --input-border-end: #48C9F4;
+}
+
+@property --button-overlay {
+    syntax: "<color>";
+    inherits: false;
+    initial-value: rgba(0, 165, 255, 0.5);
+}
+
+.subscribe__form button {
+    width: 180px;
+    height: 72px;
+    min-width: 180px;
+    flex: 0 0 180px;
+
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+
+    border-radius: 24px;
+    border: none;
+
+    background-image:
+        linear-gradient(
+            rgba(0, 165, 255, 0.5),
+            rgba(0, 165, 255, 0.5)
+        ),
+        url("../ui/waves-1.jpg");
+
+    background-size: cover;
+    background-position: center;
+
+    color: #F8FAFC;
+
+    font-family: 'Manrope', sans-serif;
+    font-size: 20px;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+
+    transition: color 300ms ease;
+}
+
+.subscribe__form button::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+
+    background-image:
+        linear-gradient(
+            rgba(95, 159, 255, 0.5),
+            rgba(95, 159, 255, 0.5)
+        ),
+        url("../ui/waves-2.jpg");
+
+    background-size: cover;
+    background-position: center;
+
+    opacity: 0;
+    transition: opacity 300ms ease;
+}
+
+.subscribe__form button::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+
+    background-image:
+        linear-gradient(
+            rgba(181, 239, 255, 0.4),
+            rgba(181, 239, 255, 0.4)
+        ),
+        url("../ui/waves-1.jpg");
+
+    background-size: cover;
+    background-position: center;
+
+    opacity: 0;
+    transition: opacity 300ms ease;
+}
+
+.subscribe__form button:hover {
+    color: #264472;
+}
+
+.subscribe__form button:hover::before {
+    opacity: 1;
+}
+
+.subscribe__form button:active {
+    color: #F8FAFC;
+}
+
+.subscribe__form button:active::before {
+    opacity: 0;
+}
+
+.subscribe__form button:active::after {
+    opacity: 1;
+}
+
+/* FOOTER */
+.footer {
+    width: 100%;
+    min-height: 220px;
+
+    display: flex;
+    align-items: center;
+
+    background-image:
+        linear-gradient(
+            rgba(36, 91, 131, 0.75),
+            rgba(36, 91, 131, 0.75)
+        ),
+        url("../images/Water.jpg");
+
+    background-size: cover;
+    background-position: center;
+
+    color: #fff;
+}
+
+.footer__inner {
+    width: 100%;
+    max-width: none;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 64px;
+    padding-top: 32px;
+    padding-bottom: 32px;
+    box-sizing: border-box;
+}
+
+.footer__contacts {
+    display: flex;
+    flex: 0 0 500px;
+    flex-wrap: nowrap;
+    align-items: center;
+    min-width: 500px;
+    text-align: center;
+}
+
+.footer__item {
+    display: flex;
+    flex: 0 0 250px;
+    width: 250px;
+    flex-direction: column;
+    gap: 8px;
+    text-align: center;
+}
+
+.footer__logo {
+    font-family: 'Lalezar', sans-serif;
+    font-size: 36px;
+    font-weight: 400;
+    line-height: 1;
+    display: block;
+    flex: 0 0 280px;
+    width: 280px;
+    text-align: center;
+    white-space: nowrap;
+}
+
+.footer__inner h3 {
+    font-size: 16px;
+    font-weight: 600;
+    color: #fff;
+}
+
+.footer__inner p {
+    font-size: 16px;
+    font-weight: 400;
+    line-height: 1.5;
+
+    color: rgba(255, 255, 255, 0.9);
+
+    overflow-wrap: break-word;
+}
+
+.footer__inner a:hover {
+    color: #fff;
+}
+
+
+/* ГЛАВНАЯ - CSS GRID */
+.home-page .container {
+    width: min(1344px, calc(100% - 48px));
+    max-width: 1344px;
+    margin-inline: auto;
+}
+
+/* ШАПКА */
+.home-page .hero {
+    width: 100%;
+    height: 610px;
+
+    display: grid;
+    align-items: center;
+
+    background-image:
+        linear-gradient(
+            rgba(36, 91, 131, 0.75),
+            rgba(36, 91, 131, 0.75)
+        ),
+        url("../images/J70-running.jpg");
+
+    background-size: cover;
+    background-position: center;
+
+    color: #fff;
+}
+
+.home-page .hero__content {
+    width: 100%;
+    max-width: 1344px;
+    height: 482px;
+
+    padding-inline: clamp(32px, 7.15vw, 96px);
+
+    display: grid;
+    grid-template-columns: 1fr;
+    align-content: center;
+    justify-items: start;
+    gap: 24px;
+
+    transform: translateY(64px);
+}
+
+.home-page .hero__subtitle {
+    font-size: 30px;
+    font-weight: 700;
+}
+
+.home-page .hero__title {
+    width: 350px;
+
+    font-family: 'Lalezar', sans-serif;
+    font-size: 70px;
+    font-weight: 400;
+    line-height: 1;
+}
+
+.home-page .hero__description {
+    width: 500px;
+    max-width: 100%;
+
+    font-size: 20px;
+    font-weight: 600;
+    line-height: 1.5;
+}
+
+.home-page .hero__button {
+    width: 400px;
+    height: 72px;
+
+    display: grid;
+    grid-template-columns: max-content max-content;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+
+    border: none;
+    border-radius: 24px;
+
+    background-image:
+        linear-gradient(
+            rgba(0, 165, 255, 0.5),
+            rgba(0, 165, 255, 0.5)
+        ),
+        url("../ui/waves-1.jpg");
+
+    background-size: cover;
+    background-position: center;
+
+    color: #F8FAFC;
+    font-family: 'Manrope', sans-serif;
+    font-size: 20px;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    text-decoration: none;
+
+    transition: color 300ms ease;
+}
+
+.home-page .hero__button::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+
+    background-image:
+        linear-gradient(
+            rgba(95, 159, 255, 0.5),
+            rgba(95, 159, 255, 0.5)
+        ),
+        url("../ui/waves-2.jpg");
+
+    background-size: cover;
+    background-position: center;
+
+    opacity: 0;
+    transition: opacity 300ms ease;
+}
+
+.home-page .hero__button::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+
+    background-image:
+        linear-gradient(
+            rgba(181, 239, 255, 0.4),
+            rgba(181, 239, 255, 0.4)
+        ),
+        url("../ui/waves-1.jpg");
+
+    background-size: cover;
+    background-position: center;
+
+    opacity: 0;
+    transition: opacity 300ms ease;
+}
+
+.home-page .hero__button span {
+    position: relative;
+    z-index: 1;
+}
+
+.home-page .hero__button:hover {
+    color: #264472;
+}
+
+.home-page .hero__button:hover::before {
+    opacity: 1;
+}
+
+.home-page .hero__button:active {
+    color: #F8FAFC;
+}
+
+.home-page .hero__button:active::before {
+    opacity: 0;
+}
+
+.home-page .hero__button:active::after {
+    opacity: 1;
+}
+
+/* НАШИ НАПРАВЛЕНИЯ */
+.home-page .directions {
+    width: 100%;
+    padding-block: 60px;
+}
+
+.home-page .directions .section-title {
+    margin-bottom: 24px;
+}
+
+.home-page .directions__grid {
+    display: grid;
+
+    grid-template-columns:
+        repeat(
+            auto-fit,
+            minmax(min(100%, 432px), 432px)
+        );
+
+    justify-content: center;
+    gap: 24px;
+}
+
+.home-page .directions__card {
+    width: 100%;
+    max-width: 432px;
+    height: 400px;
+
+    justify-self: center;
+
+    padding: 24px;
+
+    display: grid;
+    align-items: end;
+
+    box-sizing: border-box;
+
+    border-radius: 32px;
+    overflow: hidden;
+
+    background-color: #666;
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+
+    color: #fff;
+}
+
+.home-page .directions__card--one {
+    background-image:
+        linear-gradient(
+            180deg,
+            rgba(0, 0, 0, 0.35),
+            rgba(0, 0, 0, 0.35)
+        ),
+        linear-gradient(
+            180deg,
+            rgba(102, 102, 102, 0) 35%,
+            rgba(0, 0, 0, 0.5) 100%
+        ),
+        url("../images/J70-course.jpg");
+}
+
+.home-page .directions__card--two {
+    background-image:
+        linear-gradient(
+            180deg,
+            rgba(0, 0, 0, 0.35),
+            rgba(0, 0, 0, 0.35)
+        ),
+        linear-gradient(
+            180deg,
+            rgba(102, 102, 102, 0) 35%,
+            rgba(0, 0, 0, 0.5) 100%
+        ),
+        url("../images/J70-upwind.webp");
+}
+
+.home-page .directions__card--three {
+    background-image:
+        linear-gradient(
+            180deg,
+            rgba(0, 0, 0, 0.35),
+            rgba(0, 0, 0, 0.35)
+        ),
+        linear-gradient(
+            180deg,
+            rgba(102, 102, 102, 0) 35%,
+            rgba(0, 0, 0, 0.5) 100%
+        ),
+        url("../images/J70-reaching.webp");
+}
+
+.home-page .directions__content {
+    width: 100%;
+
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 24px;
+}
+
+.home-page .directions__content p {
+    margin: 0;
+
+    font-family: "Manrope", sans-serif;
+    font-size: 16px;
+    font-weight: 400;
+    line-height: normal;
+
+    color: #fff;
+}
+
+.home-page .directions__button {
+    position: relative;
+
+    width: 100%;
+    max-width: 385px;
+    height: 48px;
+
+    justify-self: center;
+    box-sizing: border-box;
+
+    display: grid;
+    grid-template-columns: max-content max-content;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+
+    border: none;
+    border-radius: 16px;
+
+    background-color: rgba(255, 255, 255, 0.25);
+
+    color: #F8FAFC;
+
+    font-family: "Manrope", sans-serif;
+    font-size: 20px;
+    font-weight: 600;
+    line-height: 1;
+
+    text-decoration: none;
+
+    transition:
+        background-color 300ms ease,
+        color 300ms ease;
+}
+
+.home-page .directions__button::before {
+    content: "";
+    position: absolute;
+    inset: -4px;
+
+    border: 4px solid transparent;
+    border-radius: 20px;
+
+    background: linear-gradient(
+        135deg,
+        #F8FAFC,
+        #F1F4FD
+    ) border-box;
+
+    -webkit-mask:
+        linear-gradient(#fff 0 0) padding-box,
+        linear-gradient(#fff 0 0);
+
+    -webkit-mask-composite: xor;
+
+    mask:
+        linear-gradient(#fff 0 0) padding-box,
+        linear-gradient(#fff 0 0);
+
+    mask-composite: exclude;
+
+    pointer-events: none;
+
+    transition: background 300ms ease;
+}
+
+.home-page .directions__button svg {
+    width: 16px;
+    height: 16px;
+
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+
+    fill: none;
+}
+
+.home-page .directions__button:hover {
+    background-color: rgba(95, 159, 255, 0.25);
+    color: #5F9FFF;
+}
+
+.home-page .directions__button:hover::before {
+    background: linear-gradient(
+        135deg,
+        #5F9FFF,
+        #8FBBFF
+    ) border-box;
+}
+
+.home-page .directions__button:active {
+    background-color: rgba(146, 226, 246, 0.25);
+    color: #92E2F6;
+}
+
+.home-page .directions__button:active::before {
+    background: linear-gradient(
+        135deg,
+        #92E2F6,
+        #48C9F4
+    ) border-box;
+}
+
+/* ПОЧЕМУ ИМЕННО МЫ */
+.home-page .advantages {
+    width: 100%;
+    padding-block: 60px;
+}
+
+.home-page .advantages .section-title {
+    margin-bottom: 24px;
+}
+
+.home-page .advantages__grid {
+    display: grid;
+
+    grid-template-columns:
+        repeat(auto-fit, 432px);
+
+    grid-auto-rows: 293px;
+    gap: 24px;
+
+    justify-content: center;
+}
+
+.home-page .advantages__card {
+    width: 100%;
+    height: 100%;
+
+    padding: 24px;
+
+    display: grid;
+    align-content: end;
+    gap: 8px;
+
+    border-radius: 32px;
+    overflow: hidden;
+
+    background-color: #666;
+    color: #fff;
+}
+
+.home-page .advantages__card--large {
+    grid-row: span 2;
+}
+
+.home-page .advantages__content {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 8px;
+}
+
+.home-page .advantages__content h3 {
+    font-size: 20px;
+    font-weight: 600;
+    color: #fff;
+}
+
+.home-page .advantages__content p {
+    width: 100%;
+    max-width: 385px;
+
+    font-size: 16px;
+    font-weight: 400;
+    line-height: 1.5;
+
+    color: #fff;
+}
+
+.home-page .advantages__card {
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+.home-page .advantages__card--large {
+    background-image:
+        linear-gradient(rgba(0, 0, 0, 0.25),rgba(0, 0, 0, 0.25)),
+        linear-gradient(180deg,rgba(102, 102, 102, 0) 50%,rgba(0, 0, 0, 0.5) 100%),
+        url("../images/J70-racing.jpeg");
+}
+
+.home-page .advantages__grid > .advantages__card:not(.advantages__card--large):nth-child(2) {
+    background-image:
+        linear-gradient(rgba(0, 0, 0, 0.25),rgba(0, 0, 0, 0.25)),
+        linear-gradient(180deg,rgba(102, 102, 102, 0) 35%,rgba(0, 0, 0, 0.5) 100%),
+        url("../images/J70-instructors.jpg");
+}
+
+.home-page .advantages__grid > .advantages__card:not(.advantages__card--large):nth-child(3) {
+    background-image:
+        linear-gradient(rgba(0, 0, 0, 0.25),rgba(0, 0, 0, 0.25)),
+        linear-gradient(180deg,rgba(102, 102, 102, 0) 35%,rgba(0, 0, 0, 0.5) 100%),
+        url("../images/Base.jpg");
+}
+
+.home-page .advantages__grid > .advantages__card:not(.advantages__card--large):nth-child(4) {
+    background-image:
+        linear-gradient(rgba(0, 0, 0, 0.25),rgba(0, 0, 0, 0.25)),
+        linear-gradient(180deg,rgba(102, 102, 102, 0) 35%,rgba(0, 0, 0, 0.5) 100%),
+        url("../images/Lachta.jpeg");
+}
+
+.home-page .advantages__grid > .advantages__card:not(.advantages__card--large):nth-child(5) {
+    background-image:
+        linear-gradient(rgba(0, 0, 0, 0.25),rgba(0, 0, 0, 0.25)),
+        linear-gradient(180deg,rgba(102, 102, 102, 0) 35%,rgba(0, 0, 0, 0.5) 100%),
+        url("../images/Sails.webp");
+}
+
+/* PROMO */
+.home-page .promo {
+    width: 100%;
+    height: 400px;
+
+    display: grid;
+    align-items: center;
+
+    background-image:
+        linear-gradient(
+            rgba(36, 91, 131, 0.75),
+            rgba(36, 91, 131, 0.75)
+        ),
+        url("../images/J70-starting.jpg");
+
+    background-size: cover;
+    background-position: center;
+
+    color: #fff;
+}
+
+.home-page .promo__content {
+    width: 100%;
+    max-width: 984px;
+    height: 100%;
+
+    margin-inline: auto;
+    padding: 32px;
+
+    box-sizing: border-box;
+
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    align-content: center;
+    justify-items: center;
+    gap: 32px;
+}
+
+.home-page .promo__content p {
+    width: 100%;
+    max-width: none;
+
+    font-size: 20px;
+    font-weight: 400;
+    line-height: 1.5;
+    text-align: justify;
+
+    color: #fff;
+}
+
+.home-page .promo__content a {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+
+    display: grid;
+    grid-template-columns: max-content;
+    align-items: center;
+    justify-items: center;
+    justify-self: center;
+
+    width: 400px;
+    height: 72px;
+    box-sizing: border-box;
+    border: none;
+    border-radius: 24px;
+
+    background-image:
+        linear-gradient(rgba(0, 165, 255, .5), rgba(0, 165, 255, .5)),
+        url("../ui/waves-1.jpg");
+    background-size: cover;
+    background-position: center;
+
+    color: #F8FAFC;
+    font-family: 'Manrope', sans-serif;
+    font-size: 20px;
+    font-weight: 600;
+    letter-spacing: .05em;
+    text-decoration: none;
+
+    transition: color 300ms ease;
+}
+
+.home-page .promo__content a::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border-radius: inherit;
+    pointer-events: none;
+
+    background-image:
+        linear-gradient(rgba(95, 159, 255, .5), rgba(95, 159, 255, .5)),
+        url("../ui/waves-2.jpg");
+    background-size: cover;
+    background-position: center;
+
+    opacity: 0;
+    transition: opacity 300ms ease;
+}
+
+.home-page .promo__content a::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border-radius: inherit;
+    pointer-events: none;
+
+    background-image:
+        linear-gradient(rgba(181, 239, 255, .4), rgba(181, 239, 255, .4)),
+        url("../ui/waves-1.jpg");
+    background-size: cover;
+    background-position: center;
+
+    opacity: 0;
+    transition: opacity 300ms ease;
+}
+
+.home-page .promo__content a:hover {
+    color: #264472;
+}
+
+.home-page .promo__content a:hover::before {
+    opacity: 1;
+}
+
+.home-page .promo__content a:active {
+    color: #F8FAFC;
+}
+
+.home-page .promo__content a:active::before {
+    opacity: 0;
+}
+
+.home-page .promo__content a:active::after {
+    opacity: 1;
+}
+
+/* РАССЫЛКА */
+.home-page .subscribe {
+    width: 100%;
+    padding: 55px 32px;
+
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+
+    background-color: #fff;
+}
+
+.home-page .subscribe__inner {
+    width: 100%;
+    min-height: 313px;
+
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    align-items: center;
+
+    padding: 0 clamp(32px, 5vw, 96px);
+    border-radius: 32px;
+
+    background-image:
+        linear-gradient(
+            rgba(36, 91, 131, 0.75),
+            rgba(36, 91, 131, 0.75)
+        ),
+        url("../images/YachtDrift.png");
+
+    background-size: cover;
+    background-position: center;
+
+    color: #fff;
+}
+
+.home-page .subscribe__content {
+    width: 100%;
+    min-width: 0;
+
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 32px;
+}
+
+.home-page .subscribe__text {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 8px;
+}
+
+.home-page .subscribe__text h2 {
+    margin: 0;
+
+    font-size: 24px;
+    font-weight: 600;
+    line-height: 1.25;
+}
+
+.home-page .subscribe__text p {
+    max-width: 560px;
+
+    font-size: 20px;
+    font-weight: 400;
+    line-height: 1.5;
+}
+
+.home-page .subscribe__form {
+    width: 100%;
+
+    display: grid;
+    grid-template-columns: minmax(0, 420px) 180px;
+    align-items: center;
+    gap: 16px;
+}
+
+.home-page .subscribe__form input {
+    width: 100%;
+    min-width: 0;
+    height: 72px;
+
+    padding: 0 20px;
+
+    border: 4px solid transparent;
+    border-radius: 24px;
+    outline: none;
+
+    box-sizing: border-box;
+
+    --input-border-start: #F8FAFC;
+    --input-border-end: #F1F4FD;
+
+    background:
+        linear-gradient(#fff, #fff) padding-box,
+        linear-gradient(
+            135deg,
+            var(--input-border-start),
+            var(--input-border-end)
+        ) border-box;
+
+    transition:
+        --input-border-start 300ms ease,
+        --input-border-end 300ms ease;
+
+    color: #222222;
+    font-family: 'Manrope', sans-serif;
+    font-size: 20px;
+    font-weight: 600;
+}
+
+.home-page .subscribe__form input::placeholder {
+    color: #757575;
+    opacity: 1;
+}
+
+.home-page .subscribe__form input:hover {
+    --input-border-start: #5F9FFF;
+    --input-border-end: #8FBBFF;
+}
+
+.home-page .subscribe__form input:focus {
+    --input-border-start: #92E2F6;
+    --input-border-end: #48C9F4;
+}
+
+.home-page .subscribe__form button {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+
+    display: grid;
+    align-items: center;
+    justify-items: center;
+
+    width: 180px;
+    min-width: 180px;
+    height: 72px;
+    box-sizing: border-box;
+    border: none;
+    border-radius: 24px;
+
+    background-image:
+        linear-gradient(rgba(0, 165, 255, .5), rgba(0, 165, 255, .5)),
+        url("../ui/waves-1.jpg");
+    background-size: cover;
+    background-position: center;
+
+    color: #F8FAFC;
+    font-family: 'Manrope', sans-serif;
+    font-size: 20px;
+    font-weight: 600;
+    letter-spacing: .05em;
+
+    cursor: pointer;
+    transition: color 300ms ease;
+}
+
+.home-page .subscribe__form button::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border-radius: inherit;
+    pointer-events: none;
+
+    background-image:
+        linear-gradient(rgba(95, 159, 255, .5), rgba(95, 159, 255, .5)),
+        url("../ui/waves-2.jpg");
+    background-size: cover;
+    background-position: center;
+
+    opacity: 0;
+    transition: opacity 300ms ease;
+}
+
+.home-page .subscribe__form button::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border-radius: inherit;
+    pointer-events: none;
+
+    background-image:
+        linear-gradient(rgba(181, 239, 255, .4), rgba(181, 239, 255, .4)),
+        url("../ui/waves-1.jpg");
+    background-size: cover;
+    background-position: center;
+
+    opacity: 0;
+    transition: opacity 300ms ease;
+}
+
+.home-page .subscribe__form button:hover {
+    color: #264472;
+}
+
+.home-page .subscribe__form button:hover::before {
+    opacity: 1;
+}
+
+.home-page .subscribe__form button:active {
+    color: #F8FAFC;
+}
+
+.home-page .subscribe__form button:active::before {
+    opacity: 0;
+}
+
+.home-page .subscribe__form button:active::after {
+    opacity: 1;
+}
+
+/* FOOTER */
+.home-page .footer {
+    display: grid;
+    align-items: center;
+}
+
+.home-page .footer__inner {
+    width: 100%;
+    max-width: 1408px;
+    margin-inline: auto;
+    padding: 32px 24px;
+    box-sizing: border-box;
+
+    display: grid;
+    grid-template-columns:
+        repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+
+    align-items: center;
+    justify-items: center;
+    gap: 40px 64px;
+}
+
+.home-page .footer__contacts {
+    width: 100%;
+    min-width: 0;
+
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: center;
+    gap: 16px;
+}
+
+.home-page .footer__item {
+    width: 100%;
+    min-width: 0;
+
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 8px;
+    text-align: center;
+}
+
+.home-page .footer__logo {
+    width: 280px;
+    max-width: 100%;
+
+    display: grid;
+    justify-items: center;
+}
+
+/* ОПЛАТА - CSS BOOTSTRAP */
+.payment-page {
+    margin: 0;
+    padding: 0;
+
+    font-family: 'Manrope', sans-serif;
+    color: #465F9B;
+
+    background: #ffffff;
+}
+
+/* HEADER */
+.payment-header {
+    width: 100%;
+    min-height: 128px;
+
+    background: rgba(0, 0, 0, 0.5);
+
+    z-index: 1000;
+}
+
+.payment-navbar {
+    min-height: 128px;
+    padding: 0;
+}
+
+.payment-logo {
+    font-family: 'Lalezar', sans-serif;
+    font-size: clamp(24px, 2.5vw, 56px);
+    font-weight: 400;
+    line-height: 1;
+
+    color: #ffffff;
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+.payment-navbar .navbar-nav {
+    align-items: center;
+    margin-left: 0;
+    margin-right: auto;
+}
+
+.payment-navbar .nav-link {
+    font-family: 'Manrope', sans-serif;
+    font-size: clamp(16px, 1.25vw, 24px);
+    font-weight: 700;
+    line-height: 1;
+
+    color: #ffffff;
+
+    white-space: nowrap;
+
+    transition:
+        transform 0.2s ease,
+        color 0.2s ease;
+}
+
+.payment-navbar .nav-link:hover {
+    transform: scale(1.06);
+    color: #5F9FFF;
+}
+
+.payment-navbar .nav-link:active {
+    transform: scale(1);
+    color: #B5EFFF;
+}
+
+.payment-header-inner {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+
+    gap: clamp(16px, 3.33vw, 64px);
+
+    padding-left: clamp(16px, 6.67vw, 128px);
+    padding-right: clamp(16px, 6.67vw, 128px);
+}
+
+.payment-navigation {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+
+    gap: clamp(16px, 3.33vw, 64px);
+}
+
+/* ШАПКА */
+.payment-hero {
+    width: 100%;
+    height: 400px;
+    min-height: 400px;
+
+    display: flex;
+    align-items: center;
+
+    padding-top: 128px;
+    box-sizing: border-box;
+
+    background-image:
+        linear-gradient(
+            rgba(36, 91, 131, 0.75),
+            rgba(36, 91, 131, 0.75)
+        ),
+        url("../images/Laser-EC.jpg");
+
+    background-size: cover;
+    background-position: center;
+
+    color: #ffffff;
+}
+
+.payment-hero__content {
+    width: 100%;
+    max-width: 1200px;
+
+    position: relative;
+    top: 0;
+
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+
+    gap: 24px;
+
+    padding-left: 32px;
+    padding-right: 32px;
+}
+
+.payment-hero h1 {
+    margin: 0;
+
+    font-size: 48px;
+    font-weight: 800;
+}
+
+.payment-hero p {
+    width: 100%;
+    margin: 0;
+
+    font-size: 20px;
+    font-weight: 400;
+    line-height: 1.5;
+
+    text-align: justify;
+    color: #ffffff;
+}
+
+/* ФОРМА ОПЛАТЫ */
+.payment-form-section {
+    width: 100%;
+
+    padding-top: 96px;
+    padding-bottom: 160px;
+
+    background: #ffffff;
+}
+
+.payment-form {
+    width: 100%;
+    max-width: 1116px;
+
+    margin: 0 auto;
+}
+
+.payment-field {
+    width: 100%;
+}
+
+.payment-field label {
+    display: block;
+    margin-bottom: 24px;
+
+    font-family: 'Manrope', sans-serif;
+    font-size: 24px;
+    font-weight: 600;
+    line-height: 1.3;
+
+    color: #465F9B;
+}
+
+.payment-field label span {
+    color: #FF5454;
+}
+
+@property --payment-border-start {
+    syntax: "<color>";
+    inherits: false;
+    initial-value: #F8FAFC;
+}
+
+@property --payment-border-end {
+    syntax: "<color>";
+    inherits: false;
+    initial-value: #F1F4FD;
+}
+
+.payment-input,
+.payment-input.form-control {
+    width: 100%;
+    height: 72px;
+    padding: 0 20px;
+
+    border: 4px solid transparent !important;
+    border-radius: 22px;
+    outline: none;
+
+    box-sizing: border-box;
+
+    --payment-border-start: #F8FAFC;
+    --payment-border-end: #F1F4FD;
+
+    background-color: #ffffff !important;
+
+    background-image:
+        linear-gradient(#ffffff, #ffffff),
+        linear-gradient(
+            135deg,
+            var(--payment-border-start),
+            var(--payment-border-end)
+        ) !important;
+
+    background-origin: padding-box, border-box;
+    background-clip: padding-box, border-box;
+
+    transition:
+        --payment-border-start 300ms ease,
+        --payment-border-end 300ms ease;
+
+    box-shadow: none !important;
+
+    font-family: 'Manrope', sans-serif;
+    font-size: 20px;
+    font-weight: 600;
+    color: #757575;
+}
+
+.payment-input::placeholder {
+    color: #757575;
+    opacity: 1;
+}
+
+.payment-input:not(:placeholder-shown) {
+    color: #222222;
+}
+
+.payment-input:hover {
+    --payment-border-start: #5F9FFF;
+    --payment-border-end: #8FBBFF;
+}
+
+.payment-input:focus,
+.payment-input:focus-visible {
+    --payment-border-start: #92E2F6;
+    --payment-border-end: #48C9F4;
+
+    outline: none;
+    box-shadow: none !important;
+}
+
+/* ИТОГОВАЯ СТОИМОСТЬ И ОПЛАТА */
+.payment-bottom {
+    width: 100%;
+    margin-top: 52px;
+    padding-top: 40px;
+    border-top: 2px solid #D9D9D9;
+}
+
+.payment-bottom .row {
+    flex-wrap: nowrap;
+    column-gap: 16px;
+}
+
+.payment-total {
+    text-align: left;
+    white-space: nowrap;
+}
+
+.payment-total p {
+    margin: 0 0 4px;
+
+    font-family: 'Manrope', sans-serif;
+    font-size: 24px;
+    font-weight: 600;
+    line-height: 1.4;
+
+    color: #465F9B;
+}
+
+.payment-total h2 {
+    margin: 0;
+
+    font-family: 'Manrope', sans-serif;
+    font-size: 36px;
+    font-weight: 700;
+    line-height: 1.2;
+
+    color: #465F9B;
+}
+
+.payment-button-wrapper {
+    display: flex;
+    justify-content: flex-end;
+    width: 100%;
+    min-width: 0;
+}
+
+.payment-button {
+    width: 300px;
+    max-width: 100%;
+    min-width: 0;
+    height: 72px;
+    flex-shrink: 1;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+
+    padding: 0 8px;
+
+    border: none !important;
+    border-radius: 24px;
+
+    background-image:
+        linear-gradient(
+            rgba(0, 165, 255, 0.5),
+            rgba(0, 165, 255, 0.5)
+        ),
+        url("../ui/waves-1.jpg");
+
+    background-size: cover;
+    background-position: center;
+
+    color: #F8FAFC;
+
+    font-family: 'Manrope', sans-serif;
+    font-size: 20px;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    text-decoration: none;
+    white-space: nowrap;
+
+    box-shadow: none !important;
+    transition: color 300ms ease;
+}
+
+.payment-button span {
+    position: relative;
+    z-index: 1;
+    white-space: nowrap;
+    flex-shrink: 0;
+}
+
+.payment-button svg {
+    width: 22px;
+    height: 22px;
+    flex-shrink: 0;
+
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+
+    position: relative;
+    z-index: 1;
+}
+
+.payment-button::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+
+    background-image:
+        linear-gradient(
+            rgba(95, 159, 255, 0.5),
+            rgba(95, 159, 255, 0.5)
+        ),
+        url("../ui/waves-2.jpg");
+
+    background-size: cover;
+    background-position: center;
+
+    opacity: 0;
+    transition: opacity 300ms ease;
+}
+
+.payment-button::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+
+    background-image:
+        linear-gradient(
+            rgba(181, 239, 255, 0.4),
+            rgba(181, 239, 255, 0.4)
+        ),
+        url("../ui/waves-1.jpg");
+
+    background-size: cover;
+    background-position: center;
+
+    opacity: 0;
+    transition: opacity 300ms ease;
+}
+
+.payment-button:hover {
+    color: #264472 !important;
+}
+
+.payment-button:hover::before {
+    opacity: 1;
+}
+
+.payment-button:active {
+    color: #F8FAFC !important;
+}
+
+.payment-button:active::before {
+    opacity: 0;
+}
+
+.payment-button:active::after {
+    opacity: 1;
+}
+
+.payment-button:focus,
+.payment-button:focus-visible {
+    box-shadow: none !important;
+    outline: none;
+}
+
+/* FOOTER */
+.payment-footer {
+    width: 100%;
+    min-height: 220px;
+
+    display: flex;
+    align-items: center;
+
+    background-image:
+        linear-gradient(
+            rgba(36, 91, 131, 0.75),
+            rgba(36, 91, 131, 0.75)
+        ),
+        url("../images/Water.jpg");
+
+    background-size: cover;
+    background-position: center;
+
+    color: #ffffff;
+}
+
+.payment-footer__inner {
+    min-height: 220px;
+
+    padding-top: 32px;
+    padding-bottom: 32px;
+}
+
+.footer-item {
+    width: 100%;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    gap: 8px;
+
+    text-align: center;
+}
+
+.footer-item h3 {
+    margin: 0;
+
+    font-size: 16px;
+    font-weight: 600;
+
+    color: #ffffff;
+}
+
+.footer-item p {
+    margin: 0;
+
+    font-size: 16px;
+    font-weight: 400;
+    line-height: 1.5;
+
+    color: rgba(255, 255, 255, 0.9);
+
+    overflow-wrap: break-word;
+}
+
+.footer-logo {
+    display: block;
+
+    font-family: 'Lalezar', sans-serif;
+    font-size: 36px;
+    font-weight: 400;
+    line-height: 1;
+
+    color: #ffffff;
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+/* ОВЕРЛЕЙ УСПЕШНОЙ ОПЛАТЫ */
+.payment-success {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+
+    display: none;
+    align-items: center;
+    justify-content: center;
+
+    width: 100%;
+    height: 100vh;
+
+    padding: 24px;
+
+    background: #ffffff;
+
+    text-align: center;
+}
+
+.payment-success.active {
+    display: flex;
+}
+
+.payment-success__content {
+    width: 100%;
+    max-width: 900px;
+}
+
+.payment-success__content h2 {
+    margin: 0 0 24px;
+
+    font-family: 'Manrope', sans-serif;
+    font-size: clamp(36px, 6vw, 72px);
+    font-weight: 800;
+
+    color: #465F9B;
+}
+
+.payment-success__content p {
+    margin: 0;
+
+    font-family: 'Manrope', sans-serif;
+    font-size: clamp(18px, 2.5vw, 28px);
+    font-weight: 500;
+    line-height: 1.5;
+
+    color: #757575;
+}
