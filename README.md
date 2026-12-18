@@ -12,8 +12,8 @@
 
 ## Ссылки на проект
 
-- **Опубликованный сайт (GitHub Pages):** [Открыть сайт](ВСТАВИТЬ_ССЫЛКУ)
-- **Проект в Figma:** [Открыть макет](ВСТАВИТЬ_ССЫЛКУ)
+- **Опубликованный сайт (GitHub Pages):** [Открыть сайт](https://aizyblight.github.io/favorable-wind/)
+- **Проект в Figma:** [Открыть макет](https://www.figma.com/design/P3QRB4bhaLzaFc8RQRU5N9/FAVORABLEWIND---Design)
 - **Репозиторий GitHub:** [Посмотреть исходный код](https://github.com/AizyBlight/favorable-wind/tree/main)
 
 ## Структура проекта
