@@ -21,7 +21,7 @@
 | Страница | HTML-файл | Технология |
 |:---|:---|:---|
 | Главная | `index.html` | CSS Grid |
-| О проекте | `about.html` | Flexbox |
+| О нас | `about.html` | Flexbox |
 | Оплата | `payments.html` | Bootstrap |
 
 ## Интерактивность и сценарии
